@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hanyu · Aprender chino</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5.0/dist/hanzi-writer.min.js"></script>
+<style>
+:root{--bg:#eef2f4;--card:#fff;--ink:#1d2b3a;--mute:#5d6b79;--line:#cfd8de;--acc:#0f766e;--acc-ink:#fff;--soft:#d9eeea;--bad:#b4372d}
+@media (prefers-color-scheme:dark){:root{--bg:#12191f;--card:#1b252d;--ink:#e6edf2;--mute:#97a6b3;--line:#33424e;--acc:#3cc4b5;--acc-ink:#07201d;--soft:#1d3a38;--bad:#ff8a7d}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;padding:12px;max-width:760px;margin:0 auto}
+h1{font-size:1.3rem;margin:4px 0 12px}
+h1 span{font-family:"Noto Serif SC",serif;color:var(--acc);margin-right:6px}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 14px;min-height:40px}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.tab.on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.sub .tab{border-radius:20px;padding:6px 12px;min-height:34px}
+.add{border-style:dashed;color:var(--mute)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.seg{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:-4px -4px 14px;padding-bottom:10px}
+.seg button{border:0;background:none;border-radius:8px}
+.seg button.on{background:var(--soft);font-weight:600}
+.tools{margin-left:auto;display:flex;gap:4px}
+.tools button{padding:4px 10px;min-height:32px;font-size:.85rem;color:var(--mute)}
+textarea{width:100%;min-height:160px;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);resize:vertical}
+input{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-width:0}
+h3{font-size:1rem;margin:18px 0 8px}
+.wf{display:grid;grid-template-columns:1fr 1.3fr 1.3fr auto;gap:6px}
+@media (max-width:520px){.wf{grid-template-columns:1fr 1fr}.wf button{grid-column:span 2}}
+.wl{list-style:none;padding:0;margin:10px 0 0}
+.wl li{display:flex;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.wl .h{font-family:"Noto Serif SC",serif;font-size:1.3rem;min-width:70px}
+.wl .t{flex:1;color:var(--mute)}
+.wl button{padding:2px 10px;min-height:30px;color:var(--bad)}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:520px){.menu{grid-template-columns:1fr}}
+.menu button{padding:22px 14px;text-align:left;font-weight:600;font-size:1.05rem}
+.menu small{display:block;font-weight:400;color:var(--mute);margin-top:4px}
+.prompt{text-align:center;margin:4px 0 12px}
+.prompt .py{font-size:1.8rem;font-weight:600;color:var(--acc)}
+.prompt .ca{font-size:1.1rem;color:var(--mute)}
+.prompt .zh{font-family:"Noto Serif SC",serif;font-size:3.4rem;line-height:1.2}
+.pad{position:relative;width:100%;max-width:360px;margin:0 auto 12px;border:2px solid var(--line);border-radius:10px;background:
+linear-gradient(var(--line),var(--line)) center/1px 100% no-repeat,
+linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat,var(--card);touch-action:none}
+.pad canvas{display:block;width:100%;height:100%;touch-action:none}
+.rev{font-family:"Noto Serif SC",serif;font-size:3.4rem;text-align:center;color:var(--acc);margin:6px 0}
+.steps{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.steps div{border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.msg{text-align:center;margin:10px 0;font-weight:600}
+.ok{color:var(--acc)}.bad{color:var(--bad)}
+.pi{display:flex;gap:6px;max-width:420px;margin:0 auto}
+.pi input{flex:1;font-size:1.1rem}
+.empty{color:var(--mute);text-align:center;padding:20px 0}
+.back{margin-bottom:10px;color:var(--mute)}
+</style>
+</head>
+<body>
+<h1><span>汉语</span>Aprender chino</h1>
+<div id="app"></div>
+
+<script>
+const KEY = 'hanyu-db-v1';
+const sample = {blocks:[
+ {name:'Bloque 1',units:[
+  {name:'Saludos',notes:'Apuntes de saludos…',words:[
+   {h:'你好',p:'nǐ hǎo',c:'Hola'},{h:'谢谢',p:'xièxie',c:'Gràcies'},
+   {h:'再见',p:'zàijiàn',c:'Adéu'},{h:'对不起',p:'duìbuqǐ',c:'Perdó'}]},
+  {name:'Números',notes:'',words:[
+   {h:'一',p:'yī',c:'U'},{h:'二',p:'èr',c:'Dos'},{h:'三',p:'sān',c:'Tres'},{h:'四',p:'sì',c:'Quatre'}]}
+ ]}
+]};
+let db;
+try { db = JSON.parse(localStorage.getItem(KEY)) || sample; } catch (e) { db = sample; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) {} };
+const S = {b:0, u:0, tab:'notes', mode:null, cur:null, last:-1, shown:false};
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $ = s => document.querySelector(s);
+const blk = () => db.blocks[S.b];
+const unit = () => blk() && blk().units[S.u];
+
+function render() {
+  S.b = Math.min(S.b, db.blocks.length - 1); if (S.b < 0) S.b = 0;
+  let h = '<div class="row">' + db.blocks.map((b,i) =>
+    `<button class="tab ${i===S.b?'on':''}" data-a="blk" data-i="${i}">${esc(b.name)}</button>`).join('') +
+    '<button class="add" data-a="addblk">+ Bloque</button></div>';
+  const b = blk();
+  if (!b) { $('#app').innerHTML = h + '<p class="empty">Crea tu primer bloque con «+ Bloque».</p>'; return; }
+  S.u = Math.min(S.u, b.units.length - 1); if (S.u < 0) S.u = 0;
+  h += '<div class="row sub">' + b.units.map((u,i) =>
+    `<button class="tab ${i===S.u?'on':''}" data-a="unit" data-i="${i}">${esc(u.name)}</button>`).join('') +
+    '<button class="add" data-a="addunit">+ Subunidad</button>' +
+    '<span class="tools"><button data-a="renblk">Renombrar bloque</button><button data-a="delblk">Borrar bloque</button></span></div>';
+  const u = unit();
+  if (!u) { $('#app').innerHTML = h + '<p class="empty">Este bloque está vacío. Añade una subunidad.</p>'; return; }
+  h += `<div class="panel"><div class="seg">
+    <button class="${S.tab==='notes'?'on':''}" data-a="tab" data-v="notes">Apuntes</button>
+    <button class="${S.tab==='practice'?'on':''}" data-a="tab" data-v="practice">Practicar</button>
+    <span class="tools"><button data-a="renunit">Renombrar</button><button data-a="delunit">Borrar</button></span></div>`;
+  h += S.tab === 'notes' ? notesView(u) : practiceView(u);
+  $('#app').innerHTML = h + '</div>';
+  if (S.tab === 'practice' && S.mode === 'hanyu') setupCanvas();
+}
+
+function notesView(u) {
+  return `<textarea id="notes" placeholder="Escribe aquí tus apuntes…">${esc(u.notes||'')}</textarea>
+  <h3>Vocabulario (${u.words.length})</h3>
+  <div class="wf"><input id="wh" placeholder="汉字" lang="zh"><input id="wp" placeholder="pinyin"><input id="wc" placeholder="Català"><button data-a="addword">Añadir</button></div>
+  <ul class="wl">${u.words.map((w,i)=>`<li><span class="h">${esc(w.h)}</span><span class="t">${esc(w.p)} · ${esc(w.c)}</span><button data-a="delword" data-i="${i}" aria-label="Borrar">✕</button></li>`).join('')}</ul>`;
+}
+
+function practiceView(u) {
+  if (!u.words.length) return '<p class="empty">Añade palabras en «Apuntes» para poder practicar.</p>';
+  if (!S.mode) return `<div class="menu">
+    <button data-a="mode" data-v="hanyu">Practicar hanyu<small>Ves pinyin y català, dibujas el carácter</small></button>
+    <button data-a="mode" data-v="pinyin">Practicar pinyin<small>Ves català y carácter, escribes el pinyin</small></button></div>`;
+  if (S.cur === null) pick(u);
+  const w = u.words[S.cur];
+  const back = '<button class="back" data-a="menu">← Modos</button>';
+  if (S.mode === 'hanyu') {
+    const n = Math.min([...w.h].length, 3);
+    return back + `<div class="prompt"><div class="py">${esc(w.p)}</div><div class="ca">${esc(w.c)}</div></div>
+    <div class="pad" id="pad" style="aspect-ratio:${n} / 1"><canvas id="cv"></canvas></div>
+    <div class="row" style="justify-content:center">
+      <button data-a="clear">Borrar</button><button class="tab on" data-a="reveal">Revelar</button>
+      <button data-a="steps">Ver pasos</button><button data-a="next">Siguiente</button></div>
+    <div id="rev"></div><div id="steps" class="steps"></div>`;
+  }
+  return back + `<div class="prompt"><div class="zh">${esc(w.h)}</div><div class="ca">${esc(w.c)}</div></div>
+    <div class="pi"><input id="ans" placeholder="Escribe el pinyin" autocapitalize="off" autocomplete="off" autocorrect="off"><button class="tab on" data-a="check">Comprobar</button></div>
+    <div id="res" class="msg"></div>
+    <div class="row" style="justify-content:center"><button data-a="next">Siguiente</button></div>`;
+}
+
+function pick(u) {
+  let i; do { i = Math.floor(Math.random()*u.words.length); } while (u.words.length > 1 && i === S.last);
+  S.cur = S.last = i;
+}
+
+/* Dibujo */
+function setupCanvas() {
+  const pad = $('#pad'), cv = $('#cv'), dpr = window.devicePixelRatio || 1;
+  const r = pad.getBoundingClientRect();
+  cv.width = r.width * dpr; cv.height = r.height * dpr;
+  const ctx = cv.getContext('2d');
+  ctx.scale(dpr, dpr); ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.strokeStyle = getComputedStyle(document.body).color;
+  let down = false;
+  const pos = e => { const b = cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+  cv.addEventListener('pointerdown', e => { down = true; cv.setPointerCapture(e.pointerId); ctx.beginPath(); const [x,y] = pos(e); ctx.moveTo(x,y); ctx.lineTo(x+.1,y); ctx.stroke(); });
+  cv.addEventListener('pointermove', e => { if (!down) return; const [x,y] = pos(e); ctx.lineTo(x,y); ctx.stroke(); });
+  const up = () => { down = false; };
+  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  cv.clear = () => ctx.clearRect(0, 0, r.width, r.height);
+}
+
+/* Pasos con Hanzi Writer */
+function showSteps(word) {
+  const box = $('#steps'); box.innerHTML = '';
+  if (typeof HanziWriter === 'undefined') { box.textContent = 'Necesitas conexión a internet para ver los pasos.'; return; }
+  [...word].forEach(ch => {
+    const d = document.createElement('div'); box.appendChild(d);
+    const wr = HanziWriter.create(d, ch, {width:130, height:130, padding:6, showOutline:true, strokeAnimationSpeed:1, delayBetweenStrokes:250,
+      onLoadCharDataError: () => { d.textContent = ch + ': sin datos'; d.style.padding = '10px'; }});
+    wr.loopCharacterAnimation();
+  });
+}
+
+/* Pinyin */
+const norm = s => s.toLowerCase().replace(/\s+/g, '').replace(/v/g, 'ü');
+const plain = s => norm(s).normalize('NFD').replace(/[\u0300-\u036f0-9]/g, '');
+
+function check() {
+  const w = unit().words[S.cur], a = $('#ans').value, res = $('#res');
+  if (!a.trim()) return;
+  if (norm(a) === norm(w.p)) { res.className = 'msg ok'; res.textContent = '¡Correcto! ' + w.p; }
+  else if (plain(a) === plain(w.p)) { res.className = 'msg ok'; res.textContent = 'Casi: las sílabas están bien, pero revisa los tonos → ' + w.p; }
+  else { res.className = 'msg bad'; res.textContent = 'Incorrecto. Es: ' + w.p; }
+}
+
+/* Acciones */
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-a]'); if (!t) return;
+  const a = t.dataset.a, i = +t.dataset.i, u = unit();
+  const reset = () => { S.mode = null; S.cur = null; S.last = -1; };
+  switch (a) {
+    case 'blk': S.b = i; S.u = 0; reset(); break;
+    case 'unit': S.u = i; reset(); break;
+    case 'addblk': { const n = prompt('Nombre del bloque'); if (!n) return; db.blocks.push({name:n, units:[]}); S.b = db.blocks.length-1; S.u = 0; reset(); break; }
+    case 'addunit': { const n = prompt('Nombre de la subunidad'); if (!n) return; blk().units.push({name:n, notes:'', words:[]}); S.u = blk().units.length-1; S.tab = 'notes'; reset(); break; }
+    case 'renblk': { const n = prompt('Nuevo nombre', blk().name); if (!n) return; blk().name = n; break; }
+    case 'renunit': { const n = prompt('Nuevo nombre', u.name); if (!n) return; u.name = n; break; }
+    case 'delblk': if (!confirm('¿Borrar el bloque y todo su contenido?')) return; db.blocks.splice(S.b,1); S.b = 0; S.u = 0; reset(); break;
+    case 'delunit': if (!confirm('¿Borrar esta subunidad?')) return; blk().units.splice(S.u,1); S.u = 0; reset(); break;
+    case 'tab': S.tab = t.dataset.v; reset(); break;
+    case 'mode': S.mode = t.dataset.v; S.cur = null; break;
+    case 'menu': reset(); break;
+    case 'next': S.cur = null; break;
+    case 'addword': {
+      const h = $('#wh').value.trim(), p = $('#wp').value.trim(), c = $('#wc').value.trim();
+      if (!h || !p) { alert('Escribe al menos el carácter y el pinyin.'); return; }
+      u.words.push({h, p, c}); break; }
+    case 'delword': u.words.splice(i,1); break;
+    case 'clear': $('#cv').clear(); return;
+    case 'reveal': $('#rev').innerHTML = `<div class="rev">${esc(u.words[S.cur].h)}</div>`; return;
+    case 'steps': showSteps(u.words[S.cur].h); return;
+    case 'check': check(); return;
+  }
+  save(); render();
+});
+document.addEventListener('input', e => { if (e.target.id === 'notes') { unit().notes = e.target.value; save(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'ans') check(); });
+render();
+</script>
+</body>
+</html>
