@@ -1,0 +1,84 @@
+/* Contenido de la app. Edita aquí y sube el cambio a GitHub.
+   Los APUNTES se escriben en markdown, en la carpeta Markdown/ (un .md por subunidad).
+   Aquí solo se enlazan: notes:'Markdown/Inicial_I/archivo.md'
+   Criterio: dialogs = frases completas · words = palabras sueltas (sin repetir entre capítulos) */
+const W=(h,p,c)=>({h,p,c});
+const DL=(t,l)=>({t,l});
+
+window.HANYU_DATA = {blocks:[{name:'Inicial I', units:[
+
+ {name:'Introducción', nop:true, notes:'Markdown/Inicial_I/0_introduccion.md', words:[]},
+
+ /* ───────── 1. PRESENTARSE ───────── */
+ {name:'Presentarse y preguntas clave', notes:'Markdown/Inicial_I/1_presentarse.md',
+  dialogs:[
+   DL('Saludos',[['A','你好！','Nǐ hǎo!','¡Hola!'],['B','你好！你好吗？','Nǐ hǎo! Nǐ hǎo ma?','¡Hola! ¿Cómo estás?'],['A','我很好，谢谢。','Wǒ hěn hǎo, xièxie.','Estoy muy bien, gracias.'],['B','再见！','Zàijiàn!','¡Adiós!'],['A','再见！','Zàijiàn!','¡Adiós!']]),
+   DL('Con el profesor',[['A','老师，早上好！','Lǎoshī, zǎoshang hǎo!','Profesor, ¡buenos días!'],['B','早上好！你叫什么名字？','Zǎoshang hǎo! Nǐ jiào shénme míngzi?','¡Buenos días! ¿Cómo te llamas?'],['A','我叫王小明。','Wǒ jiào Wáng Xiǎomíng.','Me llamo Wang Xiaoming.'],['B','很高兴认识你。','Hěn gāoxìng rènshi nǐ.','Encantado de conocerte.'],['A','谢谢，老师。再见！','Xièxie, lǎoshī. Zàijiàn!','Gracias, profesor. ¡Adiós!']]),
+   DL('Conocerse',[['A','你好，你姓什么？','Nǐ hǎo, nǐ xìng shénme?','Hola, ¿cuál es tu apellido?'],['B','我姓王，我叫小明。','Wǒ xìng Wáng, wǒ jiào Xiǎomíng.','Me apellido Wang, me llamo Xiaoming.'],['A','我很高兴认识你。','Wǒ hěn gāoxìng rènshi nǐ.','Encantado de conocerte.'],['B','认识你我也很高兴。','Rènshi nǐ wǒ yě hěn gāoxìng.','Yo también estoy encantado.']]),
+   DL('Trato formal',[['A','您好！您贵姓？','Nín hǎo! Nín guì xìng?','Buenos días. ¿Cuál es su apellido? (formal)'],['B','您好！我姓王。','Nín hǎo! Wǒ xìng Wáng.','Hola. Me apellido Wang.'],['A','我姓李。很高兴认识您。','Wǒ xìng Lǐ. Hěn gāoxìng rènshi nín.','Yo me apellido Li. Encantado de conocerle.'],['B','认识您我也很高兴。','Rènshi nín wǒ yě hěn gāoxìng.','Yo también estoy encantado.']]),
+   DL('Una disculpa',[['A','对不起！','Duìbuqǐ!','¡Lo siento!'],['B','没关系。','Méi guānxi.','No pasa nada.'],['A','谢谢！','Xièxie!','¡Gracias!'],['B','不客气。','Bú kèqi.','De nada.']]),
+   DL('Buenas noches',[['A','老师，晚安！','Lǎoshī, wǎn’ān!','Profesor, ¡buenas noches!'],['B','晚安！再见！','Wǎn’ān! Zàijiàn!','¡Buenas noches! ¡Adiós!']])],
+  words:[
+   /* Pronombres */
+   W('我','wǒ','Yo'),W('你','nǐ','Tú'),W('您','nín','Usted'),W('他','tā','Él'),W('她','tā','Ella'),
+   W('它','tā','Ello (cosa o animal)'),W('我们','wǒmen','Nosotros'),W('你们','nǐmen','Vosotros / Ustedes'),
+   W('他们','tāmen','Ellos'),W('她们','tāmen','Ellas'),
+   /* Cortesía */
+   W('你好','nǐ hǎo','Hola'),W('谢谢','xièxie','Gracias'),W('再见','zàijiàn','Adiós'),
+   W('对不起','duìbuqǐ','Lo siento'),W('请','qǐng','Por favor'),W('晚安','wǎn’ān','Buenas noches'),W('早上','zǎoshang','Mañana (por la mañana)'),
+   /* Presentaciones */
+   W('叫','jiào','Llamarse'),W('名字','míngzi','Nombre'),W('姓','xìng','Apellido / apellidarse'),
+   W('老师','lǎoshī','Profesor/a'),W('学生','xuésheng','Estudiante'),
+   W('认识','rènshi','Conocer'),W('高兴','gāoxìng','Contento/a'),
+   /* Básicas */
+   W('好','hǎo','Bueno / bien'),W('很','hěn','Muy'),W('什么','shénme','¿Qué?'),W('吗','ma','Partícula interrogativa (sí/no)')]},
+
+ /* ───────── 2. GRAMÁTICA ───────── */
+ {name:'Gramática básica', notes:'Markdown/Inicial_I/2_gramatica.md',
+  dialogs:[
+   DL('¿Quién es?',[['A','他是谁？','Tā shì shéi?','¿Quién es él?'],['B','他是老师。','Tā shì lǎoshī.','Es profesor.'],['A','她是谁？','Tā shì shéi?','¿Quién es ella?'],['B','她是学生。','Tā shì xuésheng.','Es estudiante.'],['A','她是中国人吗？','Tā shì Zhōngguó rén ma?','¿Es china?'],['B','她不是中国人。','Tā bú shì Zhōngguó rén.','No es china.']]),
+   DL('¿Y tú?',[['A','你好吗？','Nǐ hǎo ma?','¿Cómo estás?'],['B','我很好，你呢？','Wǒ hěn hǎo, nǐ ne?','Estoy muy bien, ¿y tú?'],['A','我也很好。','Wǒ yě hěn hǎo.','Yo también estoy bien.'],['B','你是学生吗？','Nǐ shì xuésheng ma?','¿Eres estudiante?'],['A','我不是学生，我是老师。','Wǒ bú shì xuésheng, wǒ shì lǎoshī.','No soy estudiante, soy profesor.']]),
+   DL('También / tampoco',[['A','我是学生，你呢？','Wǒ shì xuésheng, nǐ ne?','Soy estudiante, ¿y tú?'],['B','我也是学生。','Wǒ yě shì xuésheng.','Yo también soy estudiante.'],['A','他是老师吗？','Tā shì lǎoshī ma?','¿Él es profesor?'],['B','他不是老师。','Tā bú shì lǎoshī.','No es profesor.'],['A','我也不是老师。','Wǒ yě bú shì lǎoshī.','Yo tampoco soy profesor.']])],
+  words:[
+   W('是','shì','Ser'),W('不','bù','No'),W('也','yě','También / tampoco'),
+   W('呢','ne','¿Y tú? / ¿y…?'),W('谁','shéi','¿Quién?'),W('哪','nǎ','¿Cuál? / ¿Qué?')]},
+
+ /* ───────── 3. NÚMEROS ───────── */
+ {name:'Números', notes:'Markdown/Inicial_I/3_numeros.md',
+  dialogs:[
+   DL('Número de teléfono',[['A','你的电话号码是多少？','Nǐ de diànhuà hàomǎ shì duōshao?','¿Cuál es tu número de teléfono?'],['B','我的电话是幺三八，幺幺幺幺。','Wǒ de diànhuà shì yāo sān bā, yāo yāo yāo yāo.','Mi teléfono es 138-1111.'],['A','谢谢！','Xièxie!','¡Gracias!'],['B','不客气。','Bú kèqi.','De nada.']]),
+   DL('Número de habitación',[['A','你的房间是多少？','Nǐ de fángjiān shì duōshao?','¿Cuál es tu habitación?'],['B','我的房间是幺零幺。','Wǒ de fángjiān shì yāo líng yāo.','Mi habitación es la 101.']]),
+   DL('Contar personas',[['A','你们是两个人吗？','Nǐmen shì liǎng gè rén ma?','¿Sois dos personas?'],['B','是，我们是两个人。','Shì, wǒmen shì liǎng gè rén.','Sí, somos dos personas.'],['A','他们呢？','Tāmen ne?','¿Y ellos?'],['B','他们是三个人。','Tāmen shì sān gè rén.','Ellos son tres personas.']])],
+  words:[
+   W('零','líng','Cero'),W('一','yī','1'),W('二','èr','2'),W('三','sān','3'),W('四','sì','4'),W('五','wǔ','5'),
+   W('六','liù','6'),W('七','qī','7'),W('八','bā','8'),W('九','jiǔ','9'),W('十','shí','10'),
+   W('百','bǎi','100'),W('千','qiān','1000'),W('万','wàn','10 000'),
+   W('两','liǎng','2 (ante clasificador y grandes unidades)'),W('幺','yāo','1 (al dictar números)'),
+   /* Necesarias para los diálogos */
+   W('个','gè','Clasificador general'),W('的','de','Partícula de posesión'),W('电话','diànhuà','Teléfono'),
+   W('号码','hàomǎ','Número'),W('多少','duōshao','¿Cuánto? / ¿Qué número?')]},
+
+ /* ───────── 4. PAÍSES ───────── */
+ {name:'Países', notes:'Markdown/Inicial_I/4_paises.md',
+  dialogs:[
+   DL('¿De qué país eres?',[['A','你好！你是哪国人？','Nǐ hǎo! Nǐ shì nǎ guó rén?','¡Hola! ¿De qué país eres?'],['B','我是西班牙人，你呢？','Wǒ shì Xībānyá rén, nǐ ne?','Soy español/a, ¿y tú?'],['A','我是中国人。','Wǒ shì Zhōngguó rén.','Soy chino/a.'],['B','很高兴认识你！','Hěn gāoxìng rènshi nǐ!','¡Encantado de conocerte!'],['A','认识你我也很高兴！','Rènshi nǐ wǒ yě hěn gāoxìng!','¡Yo también estoy encantado!']]),
+   DL('Nacionalidades e idiomas',[['A','他是美国人吗？','Tā shì Měiguó rén ma?','¿Él es estadounidense?'],['B','他不是美国人，他是英国人。','Tā bú shì Měiguó rén, tā shì Yīngguó rén.','No es estadounidense, es británico.'],['A','她说汉语吗？','Tā shuō Hànyǔ ma?','¿Ella habla chino?'],['B','她说汉语，也说英语和法语。','Tā shuō Hànyǔ, yě shuō Yīngyǔ hé Fǎyǔ.','Habla chino, y también habla inglés y francés.'],['A','你是俄罗斯人吗？','Nǐ shì Éluósī rén ma?','¿Eres ruso/a?'],['B','我不是俄罗斯人，我是墨西哥人。','Wǒ bú shì Éluósī rén, wǒ shì Mòxīgē rén.','No soy ruso/a, soy mexicano/a.']])],
+  words:[
+   /* Caracteres clave */
+   W('国','guó','País / reino'),W('人','rén','Persona'),W('语','yǔ','Lengua / idioma'),W('说','shuō','Hablar'),W('和','hé','Y'),
+   /* China */
+   W('中国','Zhōngguó','China'),W('中国人','Zhōngguó rén','Chino/a'),W('汉语','Hànyǔ','Idioma chino'),W('中文','Zhōngwén','Idioma chino'),
+   /* España y Latinoamérica */
+   W('西班牙','Xībānyá','España'),W('西班牙人','Xībānyá rén','Español/a'),W('西班牙语','Xībānyáyǔ','Idioma español'),
+   /* Europa */
+   W('美国','Měiguó','Estados Unidos'),W('美国人','Měiguó rén','Estadounidense'),
+   W('英国','Yīngguó','Reino Unido'),W('英国人','Yīngguó rén','Británico/a'),W('英语','Yīngyǔ','Idioma inglés'),
+   W('法国','Fǎguó','Francia'),W('法国人','Fǎguó rén','Francés/esa'),W('法语','Fǎyǔ','Idioma francés'),
+   W('德国','Déguó','Alemania'),W('德国人','Déguó rén','Alemán/ana'),W('德语','Déyǔ','Idioma alemán'),
+   W('意大利','Yìdàlì','Italia'),W('意大利人','Yìdàlì rén','Italiano/a'),W('意大利语','Yìdàlìyǔ','Idioma italiano'),
+   W('俄罗斯','Éluósī','Rusia'),W('俄罗斯人','Éluósī rén','Ruso/a'),W('俄语','Éyǔ','Idioma ruso'),
+   /* Asia */
+   W('日本','Rìběn','Japón'),W('日本人','Rìběn rén','Japonés/esa'),W('日语','Rìyǔ','Idioma japonés'),
+   W('韩国','Hánguó','Corea del Sur'),W('韩国人','Hánguó rén','Surcoreano/a'),W('韩语','Hányǔ','Idioma coreano')]}
+
+]}]};
