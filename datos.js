@@ -1,16 +1,16 @@
 /* Contenido de la app. Edita aquí y sube el cambio a GitHub.
    Los APUNTES se escriben en markdown, en la carpeta Markdown/ (un .md por subunidad).
-   Aquí solo se enlazan: notes:'Markdown/Inicial_I/archivo.md'
+   Aquí solo se enlazan: notes:'markdown/Inicial_I/archivo.md'
    Criterio: dialogs = frases completas · words = palabras sueltas (sin repetir entre capítulos) */
 const W=(h,p,c)=>({h,p,c});
 const DL=(t,l)=>({t,l});
 
 window.HANYU_DATA = {blocks:[{name:'Inicial I', units:[
 
- {name:'Introducción', nop:true, notes:'Markdown/Inicial_I/0_introduccion.md', words:[]},
+ {name:'Introducción', nop:true, notes:'markdown/Inicial_I/0_introduccion.md', words:[]},
 
  /* ───────── 1. PRESENTARSE ───────── */
- {name:'Presentarse', notes:'Markdown/Inicial_I/1_presentarse.md',
+ {name:'Presentarse', notes:'markdown/Inicial_I/1_presentarse.md',
   dialogs:[
    DL('Saludos',[['A','你好！','Nǐ hǎo!','¡Hola!'],['B','你好！你好吗？','Nǐ hǎo! Nǐ hǎo ma?','¡Hola! ¿Cómo estás?'],['A','我很好，谢谢。','Wǒ hěn hǎo, xièxie.','Estoy muy bien, gracias.'],['B','再见！','Zàijiàn!','¡Adiós!'],['A','再见！','Zàijiàn!','¡Adiós!']]),
    DL('Con el profesor',[['A','老师，早上好！','Lǎoshī, zǎoshang hǎo!','Profesor, ¡buenos días!'],['B','早上好！你叫什么名字？','Zǎoshang hǎo! Nǐ jiào shénme míngzi?','¡Buenos días! ¿Cómo te llamas?'],['A','我叫王小明。','Wǒ jiào Wáng Xiǎomíng.','Me llamo Wang Xiaoming.'],['B','很高兴认识你。','Hěn gāoxìng rènshi nǐ.','Encantado de conocerte.'],['A','谢谢，老师。再见！','Xièxie, lǎoshī. Zàijiàn!','Gracias, profesor. ¡Adiós!']]),
@@ -40,7 +40,7 @@ window.HANYU_DATA = {blocks:[{name:'Inicial I', units:[
    W('认识','rènshi','Conocer'),W('高兴','gāoxìng','Contento/a')]},
 
  /* ───────── 2. GRAMÁTICA ───────── */
- {name:'Gramática básica', notes:'Markdown/Inicial_I/2_gramatica.md',
+ {name:'Gramática básica', notes:'markdown/Inicial_I/2_gramatica.md',
   dialogs:[
    DL('¿Quién es?',[['A','他是谁？','Tā shì shéi?','¿Quién es él?'],['B','他是老师。','Tā shì lǎoshī.','Es profesor.'],['A','她是谁？','Tā shì shéi?','¿Quién es ella?'],['B','她是学生。','Tā shì xuésheng.','Es estudiante.'],['A','她是中国人吗？','Tā shì Zhōngguó rén ma?','¿Es china?'],['B','她不是中国人。','Tā bú shì Zhōngguó rén.','No es china.']]),
    DL('¿Y tú?',[['A','你好吗？','Nǐ hǎo ma?','¿Cómo estás?'],['B','我很好，你呢？','Wǒ hěn hǎo, nǐ ne?','Estoy muy bien, ¿y tú?'],['A','我也很好。','Wǒ yě hěn hǎo.','Yo también estoy bien.'],['B','你是学生吗？','Nǐ shì xuésheng ma?','¿Eres estudiante?'],['A','我不是学生，我是老师。','Wǒ bú shì xuésheng, wǒ shì lǎoshī.','No soy estudiante, soy profesor.']]),
@@ -58,7 +58,7 @@ window.HANYU_DATA = {blocks:[{name:'Inicial I', units:[
   W('吗','ma','Partícula interrogativa (sí/no)'),W('呢','ne','¿Y tú? / ¿y…?')]},
 
  /* ───────── 3. NÚMEROS ───────── */
- {name:'Números', notes:'Markdown/Inicial_I/3_numeros.md',
+ {name:'Números', notes:'markdown/Inicial_I/3_numeros.md',
   dialogs:[
    DL('Número de teléfono',[['A','你的电话号码是多少？','Nǐ de diànhuà hàomǎ shì duōshao?','¿Cuál es tu número de teléfono?'],['B','我的电话是幺三八，幺幺幺幺。','Wǒ de diànhuà shì yāo sān bā, yāo yāo yāo yāo.','Mi teléfono es 138-1111.'],['A','谢谢！','Xièxie!','¡Gracias!'],['B','不客气。','Bú kèqi.','De nada.']]),
    DL('Número de habitación',[['A','你的房间是多少？','Nǐ de fángjiān shì duōshao?','¿Cuál es tu habitación?'],['B','我的房间是幺零幺。','Wǒ de fángjiān shì yāo líng yāo.','Mi habitación es la 101.']]),
@@ -77,7 +77,7 @@ window.HANYU_DATA = {blocks:[{name:'Inicial I', units:[
   W('多少','duōshao','¿Cuánto? / ¿Qué número?')]},
 
  /* ───────── 4. PAÍSES ───────── */
- {name:'Países', notes:'Markdown/Inicial_I/4_paises.md',
+ {name:'Países', notes:'markdown/Inicial_I/4_paises.md',
   dialogs:[
    DL('¿De qué país eres?',[['A','你好！你是哪国人？','Nǐ hǎo! Nǐ shì nǎ guó rén?','¡Hola! ¿De qué país eres?'],['B','我是西班牙人，你呢？','Wǒ shì Xībānyá rén, nǐ ne?','Soy español/a, ¿y tú?'],['A','我是中国人。','Wǒ shì Zhōngguó rén.','Soy chino/a.'],['B','很高兴认识你！','Hěn gāoxìng rènshi nǐ!','¡Encantado de conocerte!'],['A','认识你我也很高兴！','Rènshi nǐ wǒ yě hěn gāoxìng!','¡Yo también estoy encantado!']]),
    DL('Nacionalidades e idiomas',[['A','他是美国人吗？','Tā shì Měiguó rén ma?','¿Él es estadounidense?'],['B','他不是美国人，他是英国人。','Tā bú shì Měiguó rén, tā shì Yīngguó rén.','No es estadounidense, es británico.'],['A','她说汉语吗？','Tā shuō Hànyǔ ma?','¿Ella habla chino?'],['B','她说汉语，也说英语和法语。','Tā shuō Hànyǔ, yě shuō Yīngyǔ hé Fǎyǔ.','Habla chino, y también habla inglés y francés.'],['A','你是俄罗斯人吗？','Nǐ shì Éluósī rén ma?','¿Eres ruso/a?'],['B','我不是俄罗斯人，我是墨西哥人。','Wǒ bú shì Éluósī rén, wǒ shì Mòxīgē rén.','No soy ruso/a, soy mexicano/a.']])],
@@ -100,7 +100,7 @@ window.HANYU_DATA = {blocks:[{name:'Inicial I', units:[
 
    /* ───────── 5. FAMILIA ───────── */
  /* Pegar tras la unidad «Países» (añadir una coma al cierre de esa unidad) */
- {name:'La familia', notes:'Markdown/Inicial_I/5_familia.md',
+ {name:'La familia', notes:'markdown/Inicial_I/5_familia.md',
   dialogs:[
    DL('Mi familia',[['A','这是谁？','Zhè shì shéi?','¿Quién es?'],['B','这是我爸爸，这是我妈妈。','Zhè shì wǒ bàba, zhè shì wǒ māma.','Este es mi papá, esta es mi mamá.'],['A','你爸爸是老师吗？','Nǐ bàba shì lǎoshī ma?','¿Tu papá es profesor?'],['B','是，我爸爸是老师，我妈妈不是老师。','Shì, wǒ bàba shì lǎoshī, wǒ māma bú shì lǎoshī.','Sí, mi papá es profesor, mi mamá no es profesora.']]),
    DL('¿Cuántos sois?',[['A','你家有几口人？','Nǐ jiā yǒu jǐ kǒu rén?','¿Cuántas personas hay en tu familia?'],['B','我家有五口人。','Wǒ jiā yǒu wǔ kǒu rén.','En mi familia somos cinco.'],['A','都有谁？','Dōu yǒu shéi?','¿Quiénes?'],['B','爷爷、奶奶、爸爸、妈妈和我。','Yéye, nǎinai, bàba, māma hé wǒ.','Abuelo, abuela, papá, mamá y yo.']]),
